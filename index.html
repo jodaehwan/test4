@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Multi-Instance Canvas Tool</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- jQuery 3.7.1 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- 메인 프리미엄 스타일 -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 첫 번째 드로잉 앱 영역 (전문가용 툴셋) -->
+        <div id="app_left" class="app-instance"></div>
+        
+        <!-- 두 번째 드로잉 앱 영역 (심플 강의/필기용 툴셋) -->
+        <div id="app_right" class="app-instance"></div>
+    </div>
+
+    <!-- 드로잉 코어 로직 -->
+    <script src="assets/js/drawing.js"></script>
+    
+    <script>
+        $(function() {
+            // 1. 왼쪽 인스턴스: 전체 기능을 갖춘 디자인/스티커 모드
+            createDrawingApp('#app_left', {
+                title: 'DESIGN STUDIO',
+                width: 1920,
+                height: 1080,
+                color: '#6366f1', // 프리미엄 인디고
+                lineWidth: 6,
+                activeTools: ['select', 'brush', 'highlighter', 'rect', 'circle', 'strokeEraser', 'eraser', 'sticker']
+            });
+
+            // 2. 오른쪽 인스턴스: 필기 및 퀵 쉐이프 중심의 심플 모드
+            createDrawingApp('#app_right', {
+                title: 'LECTURE NOTE',
+                width: 1920,
+                height: 1080,
+                color: '#ec4899', // 핫 핑크
+                lineWidth: 4,
+                activeTools: ['brush', 'highlighter', 'rect', 'strokeEraser', 'eraser']
+            });
+        });
+    </script>
+</body>
+</html>
